@@ -39,6 +39,9 @@ module.exports = {
   sitemapSize: 7000,
   outDir: './public/',
   autoLastmod: false,
+  // 検索に出す中身の無いページ。/blog/blog は題名の無い旧一覧、/blog/top は /blog の写し（canonical も /blog）、
+  // /blog/fixed/* は旧版の会社案内。2026-12-21 の Search Console で「検出 - インデックス未登録」に残っていた
+  exclude: ['/blog', '/top', '/fixed/*'],
   transform: async (config, path) => {
     const isPost = path.startsWith('/posts/')
     return {
